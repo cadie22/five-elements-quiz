@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Five Elements Assessment Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #764ba2;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .intro {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #764ba2;
+        }
+        
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.1em;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            border-color: #764ba2;
+            transform: translateX(5px);
+        }
+        
+        .option input[type="radio"] {
+            margin-right: 12px;
+            margin-top: 3px;
+            cursor: pointer;
+            accent-color: #764ba2;
+        }
+        
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            line-height: 1.5;
+        }
+        
+        .option.selected {
+            background: #f0e6ff;
+            border-color: #764ba2;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(118, 75, 162, 0.6);
+        }
+        
+        .results {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+        }
+        
+        .results h2 {
+            color: #764ba2;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2em;
+        }
+        
+        .element-result {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border-left: 5px solid;
+        }
+        
+        .element-result.first {
+            border-left-color: #d4af37;
+        }
+        
+        .element-result.second {
+            border-left-color: #c0c0c0;
+        }
+        
+        .element-result.third {
+            border-left-color: #cd7f32;
+        }
+        
+        .element-result h3 {
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+        
+        .element-result p {
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .element-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .restart-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 8px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto 0;
+            transition: background 0.3s ease;
+        }
+        
+        .restart-btn:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Five Elements Assessment</h1>
+        <p class="intro">Answer these questions honestly to discover your top 3 elements. Choose the response that resonates most deeply with who you are.</p>
+        
+        <form id="quizForm">
+            <!-- Section 1: Life Approach -->
+            <div class="section">
+                <div class="section-title">Part 1: Your Life Approach</div>
+                
+                <div class="question">
+                    <div class="question-text">1. What legacy do you most want to leave in the world?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q1" value="Wood" id="q1a">
+                            <label for="q1a">Making the world better through action and leadership - leaving things improved and more organized than I found them</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" value="Fire" id="q1b">
+                            <label for="q1b">Spreading love, joy, and connection - making the world a more loving and brighter place</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" value="Earth" id="q1c">
+                            <label for="q1c">Creating understanding and community - leaving the world more considerate and connected through teaching and example</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" value="Metal" id="q1d">
+                            <label for="q1d">Bringing clarity, honor, and respect - making the world less confusing and more honorable</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" value="Water" id="q1e">
+                            <label for="q1e">Creating meaning and new possibilities - leaving the world with greater depth and potential</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">2. How do people typically experience you in social settings?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q2" value="Wood" id="q2a">
+                            <label for="q2a">Bold and unafraid to lead or take charge, comfortable being big in the world</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" value="Fire" id="q2b">
+                            <label for="q2b">Bright, smiling, interactive, and focused on emotional connection with others</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" value="Earth" id="q2c">
+                            <label for="q2c">Caring, listening intently, and validating others' experiences</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" value="Metal" id="q2d">
+                            <label for="q2d">Respectful, reliable, hanging back and observing more than engaging</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" value="Water" id="q2e">
+                            <label for="q2e">Intense and meaningful, sometimes awkward or hesitant but action-oriented when engaged</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">3. How do you naturally think and process information?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q3" value="Wood" id="q3a">
+                            <label for="q3a">Strategically and visually - I see the big picture, create plans, and focus intensely on how things work physically</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" value="Fire" id="q3b">
+                            <label for="q3b">Imaginatively and emotionally - I think "what if?", improvise new ways, and focus on people's feelings</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" value="Earth" id="q3c">
+                            <label for="q3c">Sequentially and analytically - I digest information over time, learn from the past, and examine all angles</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" value="Metal" id="q3d">
+                            <label for="q3d">Categorically and reasonably - I observe unemotionally, see cause and effect, and organize everything into clear categories</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" value="Water" id="q3e">
+                            <label for="q3e">With deep knowing and attention to possibilities - I anticipate futures, focus on details/resources, and trust inner wisdom</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Emotional Expression -->
+            <div class="section">
+                <div class="section-title">Part 2: How You Express Challenges</div>
+                
+                <div class="question">
+                    <div class="question-text">4. When discussing problems in your life, how do you typically frame them?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q4" value="Wood" id="q4a">
+                            <label for="q4a">With frustration about roadblocks or obstacles that are preventing progress</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" value="Fire" id="q4b">
+                            <label for="q4b">With brightness in my affect even when things are bad, often dramatically, focusing on love and connection</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" value="Earth" id="q4c">
+                            <label for="q4c">With confusion, trying to make sense of it and wanting others to understand</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" value="Metal" id="q4d">
+                            <label for="q4d">With a sense of loss, disconnection, or feeling stuck due to obligations</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" value="Water" id="q4e">
+                            <label for="q4e">With anticipation or anxiety about outcomes, feeling stuck or unable to make change</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">5. What is your primary emotional lens on the world?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q5" value="Wood" id="q5a">
+                            <label for="q5a">Action and momentum - I'm motivated by getting things done or feel thwarted when I can't</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" value="Fire" id="q5b">
+                            <label for="q5b">Brightness and warmth - I look animated even when sad, or my inner fire feels dim</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" value="Earth" id="q5c">
+                            <label for="q5c">Understanding and connection - I want to comprehend all angles and help others feel heard</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" value="Metal" id="q5d">
+                            <label for="q5d">Honor and loss - I value respect and feel things deeply in a wistful, melancholic way</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" value="Water" id="q5e">
+                            <label for="q5e">Anticipation and readiness - I prepare for possibilities and can be courageous or cautious with change</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Secondary Characteristics -->
+            <div class="section">
+                <div class="section-title">Part 3: Your Secondary Qualities</div>
+                
+                <div class="question">
+                    <div class="question-text">6. Which secondary quality best describes how you "color" your primary approach?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q6" value="Wood" id="q6a">
+                            <label for="q6a">I bring STRENGTH and boldness - more assured, with extra oomph and force</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" value="Fire" id="q6b">
+                            <label for="q6b">I bring LIGHT and warmth - more friendly, sociable, and affable</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" value="Earth" id="q6c">
+                            <label for="q6c">I bring CARING and community - more involved socially, loving gatherings and connection</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" value="Metal" id="q6d">
+                            <label for="q6d">I bring OBSERVATION and quiet - I hang back, observe more, and talk less</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" value="Water" id="q6e">
+                            <label for="q6e">I bring POWER and intensity - more powerful but with some hesitancy or social awkwardness</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">7. How would you describe your energy in action?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q7" value="Wood" id="q7a">
+                            <label for="q7a">Direct and confident - I move forward with strength and clarity</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" value="Fire" id="q7b">
+                            <label for="q7b">Bright and engaging - I light up a room and draw people in</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" value="Earth" id="q7c">
+                            <label for="q7c">Steady and nurturing - I create community and help people feel supported</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" value="Metal" id="q7d">
+                            <label for="q7d">Observant and precise - I watch carefully and act with exactness</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" value="Water" id="q7e">
+                            <label for="q7e">Powerful and deliberate - I can be still then suddenly move with great force</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Challenges and Low Points -->
+            <div class="section">
+                <div class="section-title">Part 4: Your Challenges (Third Element)</div>
+                
+                <div class="question">
+                    <div class="question-text">8. When you're really down or facing a major challenge (illness, loss, setback), what do you struggle with most?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q8" value="Wood" id="q8a">
+                            <label for="q8a">Blaming others or circumstances, feeling it's unfair or out of my control, complaining</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" value="Fire" id="q8b">
+                            <label for="q8b">Feeling unloved or unlovable, worried that love never works out for me</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" value="Earth" id="q8c">
+                            <label for="q8c">Feeling unsupported, like no one is listening or helping me, overwhelmed</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" value="Metal" id="q8d">
+                            <label for="q8d">Feeling worthless, disrespected, like a piece of crap, deeply depressed</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" value="Water" id="q8e">
+                            <label for="q8e">Feeling like I don't matter, utter exhaustion, or hysterical overreacting</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">9. What pattern shows up when you're struggling most?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q9" value="Wood" id="q9a">
+                            <label for="q9a">Someone or something is holding me back from succeeding</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" value="Fire" id="q9b">
+                            <label for="q9b">I can't find love or keep love in my life</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" value="Earth" id="q9c">
+                            <label for="q9c">I don't feel like I belong anywhere, no sense of community</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" value="Metal" id="q9d">
+                            <label for="q9d">I have too many obligations to pursue my own creative passions</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" value="Water" id="q9e">
+                            <label for="q9e">I'm not being recognized or can't get ahead, so why bother trying</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">10. In your worst moments, what feeling takes over?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q10" value="Wood" id="q10a">
+                            <label for="q10a">It's someone else's fault - frustration and blame</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q10" value="Fire" id="q10b">
+                            <label for="q10b">Nobody loves me - feeling unlovable</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q10" value="Earth" id="q10c">
+                            <label for="q10c">Nobody understands me - feeling unsupported</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q10" value="Metal" id="q10d">
+                            <label for="q10d">I'm worthless - deep self-deprecation</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q10" value="Water" id="q10e">
+                            <label for="q10e">I don't matter to anyone - exhaustion or hysteria</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Discover Your Elements</button>
+        </form>
+
+        <div id="results" class="results"></div>
+    </div>
+
+    <script>
+        const elementDescriptions = {
+            Wood: {
+                primary: "You are WOOD - expansive, engaged, and a natural leader. You're unafraid of being big in the world and leaving it better than you found it. You think strategically, see the big picture, and create plans to achieve your vision. Your strength is in taking action and marshaling resources to create positive change.",
+                secondary: "Your Wood brings STRENGTH and boldness to your primary element, making you more assured and forceful in your approach.",
+                third: "Your Wood challenge: When struggling, you may blame others or circumstances, feeling frustrated that things are out of your control."
+            },
+            Fire: {
+                primary: "You are FIRE - bright, smiling, and deeply interactive. You're focused on love, connection, and emotional intelligence. You think imaginatively with 'what if' possibilities and bring warmth to everything you do. Your strength is in spreading joy and making the world a more loving place through authentic emotional connection.",
+                secondary: "Your Fire brings LIGHT and warmth to your primary element, making you more friendly, sociable, and affable.",
+                third: "Your Fire challenge: When struggling, you may feel unloved or unlovable, worried that love won't work out for you."
+            },
+            Earth: {
+                primary: "You are EARTH - caring, accommodating, and focused on understanding. You think sequentially and analytically, taking time to digest information and learn from it. You're excellent at creating community and making others feel validated. Your strength is in fostering connection and leaving the world more considerate through your example.",
+                secondary: "Your Earth brings CARING and community involvement to your primary element, making you more socially engaged and nurturing.",
+                third: "Your Earth challenge: When struggling, you may feel unsupported, like no one is listening or helping, and overwhelmed by it all."
+            },
+            Metal: {
+                primary: "You are METAL - observant, respectful, and exacting. You hang back and observe, thinking in categories and seeing things in black and white. You value honor, clarity, and cosmic connections. Your strength is in bringing order and respect, making the world less confusing and more honorable through clear observation.",
+                secondary: "Your Metal brings OBSERVATION and quiet restraint to your primary element, making you more measured and thoughtful.",
+                third: "Your Metal challenge: When struggling, you may feel worthless, disrespected, or burdened by too many obligations that prevent creative expression."
+            },
+            Water: {
+                primary: "You are WATER - intense, powerful, and deeply wise. You focus on anticipation, possibilities, and resource management. You think from deep knowing rather than surface logic, and you're mindful of survival and meaning. Your strength is in creating profound change and bringing new possibilities into the world.",
+                secondary: "Your Water brings POWER and intensity to your primary element, though sometimes with hesitancy or social awkwardness.",
+                third: "Your Water challenge: When struggling, you may feel like you don't matter, experience utter exhaustion, or become hysterical with overwhelm."
+            }
+        };
+
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+                
+                this.parentElement.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                this.classList.add('selected');
+            });
+        });
+
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const scores = { Wood: 0, Fire: 0, Earth: 0, Metal: 0, Water: 0 };
+            const sectionScores = {
+                primary: { Wood: 0, Fire: 0, Earth: 0, Metal: 0, Water: 0 },
+                secondary: { Wood: 0, Fire: 0, Earth: 0, Metal: 0, Water: 0 },
+                third: { Wood: 0, Fire: 0, Earth: 0, Metal: 0, Water: 0 }
+            };
+            
+            let answeredAll = true;
+            for (let i = 1; i <= 10; i++) {
+                if (!formData.get(`q${i}`)) {
+                    answeredAll = false;
+                    break;
+                }
+            }
+            
+            if (!answeredAll) {
+                alert('Please answer all questions before submitting.');
+                return;
+            }
+            
+            for (let i = 1; i <= 3; i++) {
+                const answer = formData.get(`q${i}`);
+                if (answer) {
+                    scores[answer] += 3;
+                    sectionScores.primary[answer] += 3;
+                }
+            }
+            
+            for (let i = 4; i <= 5; i++) {
+                const answer = formData.get(`q${i}`);
+                if (answer) {
+                    scores[answer] += 2;
+                    sectionScores.primary[answer] += 2;
+                }
+            }
+            
+            for (let i = 6; i <= 7; i++) {
+                const answer = formData.get(`q${i}`);
+                if (answer) {
+                    scores[answer] += 2;
+                    sectionScores.secondary[answer] += 2;
+                }
+            }
+            
+            for (let i = 8; i <= 10; i++) {
+                const answer = formData.get(`q${i}`);
+                if (answer) {
+                    scores[answer] += 2;
+                    sectionScores.third[answer] += 2;
+                }
+            }
+            
+            const sortedElements = Object.entries(scores)
+                .sort((a, b) => b[1] - a[1]);
+            
+            const firstElement = sortedElements[0][0];
+            const secondElement = sortedElements[1][0];
+            const thirdElement = sortedElements[2][0];
+            
+            displayResults(firstElement, secondElement, thirdElement);
+        });
+
+        function displayResults(first, second, third) {
+            const resultsDiv = document.getElementById('results');
+            
+            const elementColors = {
+                Wood: '#228B22',
+                Fire: '#FF4500',
+                Earth: '#8B4513',
+                Metal: '#C0C0C0',
+                Water: '#4169E1'
+            };
+            
+            resultsDiv.innerHTML = `
+                <h2>Your Five Elements Profile</h2>
+                
+                <div class="element-result first">
+                    <h3 style="color: ${elementColors[first]}">
+                        First Element: ${first}
+                        <span class="element-badge" style="background: ${elementColors[first]}; color: white;">PRIMARY</span>
+                    </h3>
+                    <p><strong>Your Core Identity:</strong> ${elementDescriptions[first].primary}</p>
+                    <p style="margin-top: 15px;"><em>This is your most significant element - it defines how you show up in the world and what you're here to create.</em></p>
+                </div>
+                
+                <div class="element-result second">
+                    <h3 style="color: ${elementColors[second]}">
+                        Second Element: ${second}
+                        <span class="element-badge" style="background: ${elementColors[second]}; color: white;">SECONDARY</span>
+                    </h3>
+                    <p><strong>How You Color Your Primary:</strong> ${elementDescriptions[second].secondary}</p>
+                    <p style="margin-top: 15px;"><em>This element modifies and enhances your primary element, adding nuance to how you express yourself.</em></p>
+                </div>
+                
+                <div class="element-result third">
+                    <h3 style="color: ${elementColors[third]}">
+                        Third Element: ${third}
+                        <span class="element-badge" style="background: ${elementColors[third]}; color: white;">CHALLENGE</span>
+                    </h3>
+                    <p><strong>Your Growth Edge:</strong> ${elementDescriptions[third].third}</p>
+                    <p style="margin-top: 15px;"><em>This element shows where you struggle most when challenged or depleted. Understanding this helps you recognize patterns and grow.</em></p>
+                </div>
+                
+                <div style="margin-top: 30px; padding: 20px; background: white; border-radius: 10px; border: 2px solid #764ba2;">
+                    <h3 style="color: #764ba2; margin-bottom: 15px;">Understanding Your Profile</h3>
+                    <p style="line
