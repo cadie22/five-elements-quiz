@@ -596,6 +596,9 @@
             const secondElement = sortedElements[1][0];
             const thirdElement = sortedElements[2][0];
             
+            console.log('Scores:', scores);
+            console.log('Top 3:', firstElement, secondElement, thirdElement);
+            
             displayResults(firstElement, secondElement, thirdElement);
         });
 
@@ -642,4 +645,23 @@
                 
                 <div style="margin-top: 30px; padding: 20px; background: white; border-radius: 10px; border: 2px solid #764ba2;">
                     <h3 style="color: #764ba2; margin-bottom: 15px;">Understanding Your Profile</h3>
-                    <p style="line
+                    <p style="line-height: 1.6; color: #555;">
+                        Your <strong>${first}</strong> primary element is who you fundamentally are. 
+                        Your <strong>${second}</strong> second element adds flavor and modifies how you express your primary nature. 
+                        Your <strong>${third}</strong> third element reveals where you're most vulnerable and what patterns emerge when you're depleted or facing major life challenges.
+                    </p>
+                    <p style="line-height: 1.6; color: #555; margin-top: 15px;">
+                        Together, these three elements create your unique constitutional profile in the Five Elements tradition. 
+                        Use this awareness to understand yourself better and recognize when you're out of balance.
+                    </p>
+                </div>
+                
+                <button class="restart-btn" onclick="location.reload()">Take Quiz Again</button>
+            `;
+            
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>
